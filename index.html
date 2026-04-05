@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monkey Jungle Adventure</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <div id="start-screen">
+            <img src="assets/sprites/logo.png" alt="M.EMIN'S ARROW" id="logo">
+            <div class="tap-to-continue">TAP TO CONTINUE</div>
+            <div class="version">Version 1.0</div>
+        </div>
+        <div id="level-selection" style="display: none;">
+            <img src="assets/sprites/logo.png" alt="M.EMIN'S ARROW" class="logo-small">
+            <div class="level-grid-container">
+                <div class="level-grid">
+                    <div class="level-btn active" data-level="1">1</div>
+                    <div class="level-btn active" data-level="2">2</div>
+                    <div class="level-btn active" data-level="3">3</div>
+                    <div class="level-btn active" data-level="4">4</div>
+                    <div class="level-btn active" data-level="5">5</div>
+                    <div class="level-btn active" data-level="6">6</div>
+                    <div class="level-btn active" data-level="7">7</div>
+                    <div class="level-btn active" data-level="8">8</div>
+                    <div class="level-btn active" data-level="9">9</div>
+                    <div class="level-btn active" data-level="10">10</div>
+                </div>
+                <script>
+                    document.querySelectorAll('.level-btn.active').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            const level = parseInt(e.target.getAttribute('data-level'));
+                            document.getElementById('level-selection').style.opacity = '0';
+                            setTimeout(() => {
+                                document.getElementById('level-selection').style.display = 'none';
+                                document.getElementById('ui').style.display = 'flex';
+                                loadLevel(level);
+                                gameStarted = true;
+                            }, 500);
+                        });
+                    });
+                </script>
+                <div class="level-info">1 / 10</div>
+            </div>
+            <div class="top-controls">
+                <div class="control-btn">🔊</div>
+                <div class="control-btn">🎵</div>
+            </div>
+        </div>
+        <div id="ui" style="display: none;">
+            <div class="top-bar">
+                <div class="level-badge">Level <span id="level-num">1</span></div>
+                <div id="score-display">Score: 0</div>
+                <div class="control-btn-small" id="restart-btn" onclick="loadLevel(currentLevelIndex)">🔄</div>
+            </div>
+            <p>A: Left | D: Right | W: Jump | CLICK: Shoot</p>
+        <div id="level-clear" style="display: none;">
+            <div class="clear-card">
+                <h2>STAGE CLEAR!</h2>
+                <div class="clear-stats">
+                    <span>Score: <span id="final-score">0</span></span>
+                    <span>Level: <span id="cleared-level">1</span></span>
+                </div>
+                <div class="clear-actions">
+                    <button class="menu-btn primary" id="next-level-btn">NEXT LEVEL</button>
+                    <button class="menu-btn secondary" id="retry-level-btn">PLAY AGAIN</button>
+                    <button class="menu-btn secondary" id="home-btn">MAPS</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
